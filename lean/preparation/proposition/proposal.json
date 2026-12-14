@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "集合 $A\\subseteq\\mathbb{Z}_{>0}$ 是无限的。",
+      "id": "infinite-positive-domain",
+      "lean_fragment": "∀ A : Set ℕ, A.Infinite → A ⊆ Set.Ioi (0 : ℕ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, there are at most two pairs satisfying\n\n$$\na+a'=n,\\qquad a,a'\\in A,\\qquad a\\le a'.\n$$\n\nThe order condition counts each unordered representation once, including a pair with equal summands.",
+      "id": "two-unordered-sum-representations",
+      "lean_fragment": "  (∀ n : ℕ,\n    {p : ℕ × ℕ | p.1 + p.2 = n ∧ p.1 ≤ p.2 ∧ p.1 ∈ A ∧ p.2 ∈ A}.encard ≤ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A(N)=\\lvert A\\cap\\{1,\\dots,N\\}\\rvert$ for its counting function.",
+      "id": "inclusive-counting-function",
+      "lean_fragment": "((A ∩ Set.Iic N).ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty",
+      "id": "finite-logarithmic-lower-limit",
+      "lean_fragment": "  Filter.liminf\n    (fun N : ℕ =>\n      ENNReal.ofReal (((A ∩ Set.Iic N).ncard : ℝ) *\n        (N : ℝ) ^ (-1 / 2 : ℝ) * Real.log (N : ℝ) ^ (1 / 2 : ℝ)))\n    Filter.atTop < (⊤ : ENNReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-456331c81791d0a4cd5ab4c645dfddde0de450aa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the cap at two, counts unordered pairs with repeated summands allowed, and makes finiteness an extended real inequality. A counterexample would be an infinite set with the same cap whose logarithmically normalized count tends to positive infinity.",
+      "credit": "Paul Erdős, András Sárközy and Vera T. Sós posed the extension in their 1994 paper On Sum Sets of Sidon Sets, I. The paper credits Erdős with the bound for Sidon sets. Kevin O’Bryant later established a bound at the same scale for sets with uniformly bounded multiplicities of positive differences.",
+      "motivation": "Erdős's density bound gives an infinite Sidon set arbitrarily large cutoffs at which its counting function is at most a constant times the square root of the cutoff divided by its logarithm. Problem 9 asks whether this scale still applies when each sum may have two representations.",
+      "statement": "Let $A$ be an infinite set of positive integers satisfying the representation bound below. Write $A(N)=\\lvert A\\cap\\{1,\\dots,N\\}\\rvert$ for its counting function. Must the following inequality hold?\n\n$$\n\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty\n$$",
+      "title": "Logarithmic counting bound for infinite sets with at most two sum representations"
+    },
+    "zh": {
+      "contribution": "Lean 命题将和的表示上限固定为二，按无序数对计数并允许重复加数，用扩展实数不等式表达下极限有穷。一个反例须满足同一表示上限，且带对数归一化后的计数趋于正无穷。",
+      "credit": "Paul Erdős、András Sárközy 和 Vera T. Sós 在一九九四年的论文《On Sum Sets of Sidon Sets, I》中提出推广问题。原刊将 Sidon 集的已知界归功于 Erdős。Kevin O’Bryant 后来证明，正差的表示数有统一上界时，也有同一尺度的计数界。",
+      "motivation": "Erdős 的界表明，无限 Sidon 集在任意大的某些截点上，其计数至多是截点除以其对数后开平方的常数倍。第九题追问每个和可有两种表示时，这个尺度是否仍然适用。",
+      "statement": "设 $A$ 是满足下述表示数条件的无限正整数集合，记其计数函数为 $A(N)=\\lvert A\\cap\\{1,\\dots,N\\}\\rvert$。下式是否必然成立？\n\n$$\n\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty\n$$",
+      "title": "至多两种二元和表示的无限集合的对数计数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-100351-79C7-LogarithmicCountingBoundWithTwoSumRepresentations",
+  "review_scope": {
+    "boundary_cases": "允许 a=a′，每个和只计满足 a≤a′ 的成员对。截点 N 本身计入，和 n=0 无表示。N=0、1 的有限前缀对 atTop 的下极限无影响。",
+    "correspondence": {
+      "conclusion": "每个上述 A 的带对数归一化下极限小于正无穷。否证对应一个上述 A，在该尺度下沿所有充分大的截点趋向正无穷。",
+      "correspondence": "双语冻结稿和同修订管理数据相同。Lean 的交集计数、实幂、自然对数和扩展非负实数下极限分别承担题面的截点、归一化和严格有限性。",
+      "definitions": "以不超过截点的成员数为 A(N)，以弱顺序排列的两个成员构成和表示，一个等加数对占一次。",
+      "hypotheses": "A 为任意无限正整数集合。对每个正整数 n 满足同一个表示数上限二，Lean 对自然数零的扩展为空计数。",
+      "reviewer": "site-review-OmIt1ci1CxTZtUwNz0P_Zt4TBcKN2wCUyTS1hCnWhFY",
+      "scope": "原刊同时提出一般 B₂[g] 推广并打印无对数零下极限末式。本站取带对数、上限固定二的子问。已知式（11.1）的 Sidon 情形和有统一正差多重度上限的定理各覆盖受限的假设。",
+      "source_statement": "Erdős、Sárközy 和 Sós 的原刊第 347 页第 9 题提出式（11.1）对 B₂[2] 的推广。第 343 页的原式给出对数归一化下极限有穷，第 329 页和第 346 页分别给出计数和表示约定。"
+    },
+    "dependencies": "冻结目标导入 Mathlib，直接展开和表示的基数条件，并调用集合基数、实对数、实幂及滤子下极限。Formal Conjectures 固定文件用于核对表示约定和 Sidon 特例的陈述。",
+    "domains": "外层变量是自然数集合，正性排除零。和 n 和截点 N 均为自然数，计数转入实数后归一化，下极限取值于扩展非负实数。",
+    "nonvacuity": "三的非负整数次幂构成无限 Sidon 集，满足所录条件。将三的每个非负整数次幂乘四并取偏移零和一，可得到有些和确有两种表示的无限集合。",
+    "preparer": "site-publication-456331c81791d0a4cd5ab4c645dfddde0de450aa",
+    "reviewer": "site-review-OmIt1ci1CxTZtUwNz0P_Zt4TBcKN2wCUyTS1hCnWhFY",
+    "source_sha256": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae",
+    "target_digest": "7b30d24ca77a3029f13e031b6ff0f671c475bf5551c754e8bff1fb521233dccb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy",
+      "Vera T. Sós"
+    ],
+    "locator": "Section 12, Problem 9, printed p. 347 (PDF p. 19), the sentence asking whether equation (11.1) extends to the two-representation case. Equation (11.1) is in Section 11, printed p. 343 (PDF p. 15). The representation convention is on printed p. 346 (PDF p. 18).",
+    "path": "README.md",
+    "prior_credit": "Erdős, Sárközy and Sós posed the extension in Problem 9. Section 11 credits Erdős with the logarithmic bound for infinite Sidon sets and cites references 6 and 5. The fixed Formal Conjectures file supplies the representation convention and records that Sidon case.",
+    "revision": "456331c81791d0a4cd5ab4c645dfddde0de450aa",
+    "sha256": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae"
+  },
+  "source_digest": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae",
+  "sources": {
+    "README.md": {
+      "sha256": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ A : Set ℕ, A.Infinite → A ⊆ Set.Ioi (0 : ℕ) →\n  (∀ n : ℕ,\n    {p : ℕ × ℕ | p.1 + p.2 = n ∧ p.1 ≤ p.2 ∧ p.1 ∈ A ∧ p.2 ∈ A}.encard ≤ 2) →\n  Filter.liminf\n    (fun N : ℕ =>\n      ENNReal.ofReal (((A ∩ Set.Iic N).ncard : ℝ) *\n        (N : ℝ) ^ (-1 / 2 : ℝ) * Real.log (N : ℝ) ^ (1 / 2 : ℝ)))\n    Filter.atTop < (⊤ : ENNReal)\n)\n",
+    "state": "preparing",
+    "target_digest": "7b30d24ca77a3029f13e031b6ff0f671c475bf5551c754e8bff1fb521233dccb"
+  },
+  "target_id": "proposition"
+}
