@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-100351-79C7-LogarithmicCountingBoundWithTwoSumRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7b30d24ca77a3029f13e031b6ff0f671c475bf5551c754e8bff1fb521233dccb",
+      "source": {
+        "revision": "ced4844524a3cb7b4eb224cad86ebaaf470e6d6c",
+        "path": "README.md",
+        "sha256": "e667200119b1ce06a0d601ad8171813218bf139abe7e88bd9b10daad9ca966da",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy",
+          "Vera T. Sós"
+        ],
+        "locator": "Section 12, Problem 9, printed p. 347 (PDF p. 19), the sentence asking whether equation (11.1) extends to the two-representation case. Equation (11.1) is in Section 11, printed p. 343 (PDF p. 15). The representation convention is on printed p. 346 (PDF p. 18).",
+        "prior_credit": "Erdős, Sárközy and Sós posed the extension in Problem 9. Section 11 credits Erdős with the logarithmic bound for infinite Sidon sets and cites references 6 and 5. The fixed Formal Conjectures file supplies the representation convention and records that Sidon case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be an infinite set of positive integers satisfying the representation bound below. Write $A(N)=\\lvert A\\cap\\{1,\\dots,N\\}\\rvert$ for its counting function. Must the following inequality hold?\n\n$$\n\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty\n$$",
+          "title": "Logarithmic counting bound for infinite sets with at most two sum representations",
+          "value": "The frozen proposition asks whether the logarithmically weighted lower limit is finite for every infinite set of positive integers with at most two unordered representations per sum. Its negation gives an infinite set under the same representation cap for which the lower limit is positive infinity."
+        },
+        "zh": {
+          "statement": "设 $A$ 是满足下述表示数条件的无限正整数集合，记其计数函数为 $A(N)=\\lvert A\\cap\\{1,\\dots,N\\}\\rvert$。下式是否必然成立？\n\n$$\n\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty\n$$",
+          "title": "至多两种二元和表示的无限集合的对数计数界",
+          "value": "冻结命题断言每个二元和至多有两种无序表示的无限正整数集合，其带对数因子的下极限都有穷。否证应给出一个满足同一表示数条件的无限集合，使这个下极限等于正无穷。"
+        }
+      }
+    }
+  }
 }
