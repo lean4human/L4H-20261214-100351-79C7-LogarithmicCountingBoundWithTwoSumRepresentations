@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7b30d24ca77a3029f13e031b6ff0f671c475bf5551c754e8bff1fb521233dccb",
-      "source": {
-        "revision": "456331c81791d0a4cd5ab4c645dfddde0de450aa",
-        "path": "README.md",
-        "sha256": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy",
-          "Vera T. Sós"
-        ],
-        "locator": "Section 12, Problem 9, printed p. 347 (PDF p. 19), the sentence asking whether equation (11.1) extends to the two-representation case. Equation (11.1) is in Section 11, printed p. 343 (PDF p. 15). The representation convention is on printed p. 346 (PDF p. 18).",
-        "prior_credit": "Erdős, Sárközy and Sós posed the extension in Problem 9. Section 11 credits Erdős with the logarithmic bound for infinite Sidon sets and cites references 6 and 5. The fixed Formal Conjectures file supplies the representation convention and records that Sidon case."
-      },
       "reading": {
         "en": {
           "statement": "Let $A$ be an infinite set of positive integers satisfying the representation bound below. Write $A(N)=\\lvert A\\cap\\{1,\\dots,N\\}\\rvert$ for its counting function. Must the following inequality hold?\n\n$$\n\\liminf_{N\\to\\infty} A(N)\\,N^{-1/2}(\\log N)^{1/2}<+\\infty\n$$",
@@ -37,7 +23,45 @@
           "title": "至多两种二元和表示的无限集合的对数计数界",
           "value": "冻结命题断言每个二元和至多有两种无序表示的无限正整数集合，其带对数因子的下极限都有穷。否证应给出一个满足同一表示数条件的无限集合，使这个下极限等于正无穷。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许 a=a′，每个和只计满足 a≤a′ 的成员对。截点 N 本身计入，和 n=0 无表示。N=0、1 的有限前缀对 atTop 的下极限无影响。",
+        "correspondence": {
+          "conclusion": "每个上述 A 的带对数归一化下极限小于正无穷。否证对应一个上述 A，在该尺度下沿所有充分大的截点趋向正无穷。",
+          "correspondence": "双语冻结稿和同修订管理数据相同。Lean 的交集计数、实幂、自然对数和扩展非负实数下极限分别承担题面的截点、归一化和严格有限性。",
+          "definitions": "以不超过截点的成员数为 A(N)，以弱顺序排列的两个成员构成和表示，一个等加数对占一次。",
+          "hypotheses": "A 为任意无限正整数集合。对每个正整数 n 满足同一个表示数上限二，Lean 对自然数零的扩展为空计数。",
+          "reviewer": "site-review-OmIt1ci1CxTZtUwNz0P_Zt4TBcKN2wCUyTS1hCnWhFY",
+          "scope": "原刊同时提出一般 B₂[g] 推广并打印无对数零下极限末式。本站取带对数、上限固定二的子问。已知式（11.1）的 Sidon 情形和有统一正差多重度上限的定理各覆盖受限的假设。",
+          "source_statement": "Erdős、Sárközy 和 Sós 的原刊第 347 页第 9 题提出式（11.1）对 B₂[2] 的推广。第 343 页的原式给出对数归一化下极限有穷，第 329 页和第 346 页分别给出计数和表示约定。"
+        },
+        "dependencies": "冻结目标导入 Mathlib，直接展开和表示的基数条件，并调用集合基数、实对数、实幂及滤子下极限。Formal Conjectures 固定文件用于核对表示约定和 Sidon 特例的陈述。",
+        "domains": "外层变量是自然数集合，正性排除零。和 n 和截点 N 均为自然数，计数转入实数后归一化，下极限取值于扩展非负实数。",
+        "evidence": {
+          "audit_sha256": "7b51f4db80f5e1bbe5125f018b59469521b1eff0e16b08a3f76bf65a1bc00dc9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "badab53b406dba172d9009785566093a0d1c3aab644764458428f92bf762cdcb"
+        },
+        "nonvacuity": "三的非负整数次幂构成无限 Sidon 集，满足所录条件。将三的每个非负整数次幂乘四并取偏移零和一，可得到有些和确有两种表示的无限集合。",
+        "preparer": "site-publication-456331c81791d0a4cd5ab4c645dfddde0de450aa",
+        "reviewer": "site-review-OmIt1ci1CxTZtUwNz0P_Zt4TBcKN2wCUyTS1hCnWhFY",
+        "source_sha256": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae",
+        "target_digest": "7b30d24ca77a3029f13e031b6ff0f671c475bf5551c754e8bff1fb521233dccb"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy",
+          "Vera T. Sós"
+        ],
+        "locator": "Section 12, Problem 9, printed p. 347 (PDF p. 19), the sentence asking whether equation (11.1) extends to the two-representation case. Equation (11.1) is in Section 11, printed p. 343 (PDF p. 15). The representation convention is on printed p. 346 (PDF p. 18).",
+        "path": "README.md",
+        "prior_credit": "Erdős, Sárközy and Sós posed the extension in Problem 9. Section 11 credits Erdős with the logarithmic bound for infinite Sidon sets and cites references 6 and 5. The fixed Formal Conjectures file supplies the representation convention and records that Sidon case.",
+        "revision": "456331c81791d0a4cd5ab4c645dfddde0de450aa",
+        "sha256": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae"
+      },
+      "state": "ready",
+      "target_digest": "7b30d24ca77a3029f13e031b6ff0f671c475bf5551c754e8bff1fb521233dccb"
     }
   }
 }
