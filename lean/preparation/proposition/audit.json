@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然数类型虽然含零，集合的正性前提排除了零，且没有最小成员必须等于一之类的附加要求。",
+      "clause": "infinite-positive-domain",
+      "conclusion": "每个符合这些前提的 A 都应有有穷的对数归一化下极限，否证时也必须选出一个无限正整数集合。",
+      "definitions": "Set Ioi 0 的成员是严格大于零的自然数，A.Infinite 表示集合的无限性，与原刊 §1 的正整数约定一致。",
+      "dependencies": "Mathlib 的 Set.Infinite 与 Set.Ioi 承担无限和正性，原刊首节给出正整数定义，第 9 题和式（11.1）均涉及无限集合。",
+      "hypotheses": "A.Infinite 负责排除有限集合，A ⊆ Set.Ioi 0 逐成员排除零，随后仍需满足对每个和的上限二。",
+      "nonvacuity": "例如 {3^k | k≥0} 无限且只含正整数，三进制数字和唯一，故其和表示数甚至至多为一。",
+      "quantifiers": "∀ A 先对自然数集合逐一量化，随后将无限和正性作为两个前提。结论覆盖任意满足所有前提的 A。",
+      "scope_and_credit": "推广问由 Erdős、Sárközy 和 Sós 在印本第 347 页提出。固定命题取其中明确写出的无限 B₂[2] 情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p.1≤p.2 接受 p.1=p.2，并使交换不同加数所得的数对最多只计一个。多检查的 n=0 无解，因为两个加数为正。",
+      "clause": "two-unordered-sum-representations",
+      "conclusion": "这个条件构成对数下极限结论的前提。要否证全称命题，反例对每个和仍须满足同一上限。",
+      "definitions": "满足加法等式、弱顺序和两项成员资格的有序数学对为每种无序和表示指定唯一代表，集合 encard 对这些代表计数。",
+      "dependencies": "固定 Formal Conjectures 的 Erdos158.B2 在第 37–38 行以同样的数对谓词定义一般上限。目标直接用 Mathlib 的 encard 并将上限设为二。",
+      "hypotheses": "要求 encard ≤ 2，允许某个和全无表示或只有一次表示。两个分量都必须来自同一个无限正整数集合 A。",
+      "nonvacuity": "取 A = {4·3^k+e | k≥0，e∈{0,1}}。和的模 4 余数确定两偏移之和，余下的两个三的幂之和由三进制唯一确定幂指数的无序对。每个幂指数对至多两种偏移分配，所以 A 是无限 B₂[2] 集。17 由 4+13 和 5+12 表示，差 1 则由每一对 (4·3^k+1, 4·3^k) 表示。",
+      "quantifiers": "表示条件在给定 A 后对每个 n 成立，数对 p 的两分量均受成员约束。上限二固定，不随 n 或 A 变化。",
+      "scope_and_credit": "原刊第 346 页已给出弱顺序定义。O’Bryant 的定理另要求所有正差的表示数有统一上界，该条件在上述差 1 有无穷多表示的例子中失效。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N∈A 时计入 N，N=0 时交集为空。若改用上游的 Iio 约定，每个 N 最多差一项，乘趋零的对数归一化权重后下极限相同。",
+      "clause": "inclusive-counting-function",
+      "conclusion": "式（11.1）的计数因子使用截至 N 的成员个数，右端点在 A 中时增加一项，故与双语公式中的计数函数一致。",
+      "definitions": "Set.Iic N 给出不超过 N 的自然数，与 A 取交后正好得到 A 中的一至 N 的成员，ncard 给出有限基数并强制转换为实数。",
+      "dependencies": "Lean 使用 Mathlib 的闭初段和集合有限基数。原刊 §1 按 a≤n 计数，上游第 68 行不计右端点的写法仅用于对照。",
+      "hypotheses": "A 的正性确保 Iic N 包含的零不会增加计数。虽然 A 无限，但每个截点的交集包含在有限自然数初段中。",
+      "nonvacuity": "取无限集合 {3^k | k≥0}，截点 3 正好计入成员 1 和 3。这一例子直接检验了右端点约定与基数转换。",
+      "quantifiers": "对外层已给定的 A，归一化函数在每个自然数截点 N 用对应的 A(N)，随后沿自然数的 atTop 取下极限。",
+      "scope_and_credit": "计数约定归于 Erdős、Sárközy 和 Sós 的原刊第 329 页 §1。当前目标用闭初段准确承接该约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "atTop 忽略 N=0、1 的有限前缀，在 N≥2 时对数和负实幂按通常实数运算。各尾部下确界的上确界可为 ⊤，所以严格小于 ⊤ 准确测试有限性。",
+      "clause": "finite-logarithmic-lower-limit",
+      "conclusion": "肯定方向对每个合格 A 都要证明该下极限有穷。等价地，对每个合格 A 存在一个依赖 A 的有限常数 C，使任意大的阈值之后仍有 N 满足归一化计数 ≤ C。否定方向存在一个合格 A，使该下极限等于正无穷，等价于对每个有限实数 C>0，都存在 M 使得所有 N≥M 的归一化计数 > C。",
+      "definitions": "实数中的归一化乘子为 N 的负二分之一次幂与 ln N 的正二分之一次幂之积。ENNReal.ofReal 在相关的非负项上保持数值及次序。",
+      "dependencies": "Mathlib 提供 Filter.liminf、Filter.atTop、Real.log、实幂和 ENNReal。式（11.1）的原刊指数为 −1/2 和 1/2，冻结版显式使用严格不等式。",
+      "hypotheses": "本结论使用无限、正性和和表示数上限二的全部前提。对所有 N≥2，该表达式是有限非负实数。",
+      "nonvacuity": "三的非负整数次幂集合在截点 N 的计数为 O(log N)，所以归一化后趋于零。这是合格实例，不能替代对任意合格 A 的证明。",
+      "quantifiers": "每个合格 A 有各自的下极限和可依赖于 A 的有限界。有限性只要求任意远的截点中仍有归一化计数受控的截点。",
+      "scope_and_credit": "Erdős 得到无限 Sidon 集的带对数界。三位原刊作者提出放宽和表示上限，原刊末式只要求无对数下极限为零。所核外部结果保留额外假设或只涉及该末式。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "badab53b406dba172d9009785566093a0d1c3aab644764458428f92bf762cdcb",
+  "repository": "lean4human/L4H-20261214-100351-79C7-LogarithmicCountingBoundWithTwoSumRepresentations",
+  "reviewer_operation": "site-review-OmIt1ci1CxTZtUwNz0P_Zt4TBcKN2wCUyTS1hCnWhFY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已核对哈希匹配的 Journal of Number Theory 47 卷第 3 期（1994），329–347 页，DOI 10.1006/jnth.1994.1040。印本第 347 页（PDF 19 页）逐字为“Moreover, it is not known whether (11.1) can be extended to B₂[2], or more generally, B₂[g] sets.” 第 343 页（PDF 15 页）式（11.1）给出无限 Sidon 集的带对数不等式，第 346 页（PDF 18 页）给出允许相同加数的弱顺序表示，第 329 页（PDF 1 页）定义正整数和含右端点的计数。冻结稿完整保留该句点名的固定上限二的推广。末式省去对数并要求下极限为零，对应 Erdős Problems 第 158 题。有穷的对数下极限可推出无对数末式。取一列趋于无穷且归一化计数有界的截点，逐项除以趋于无穷的对数平方根即可。核读的外部成果涵盖 Sidon 或有统一正差表示数界的对象，精确目标的完整解答仍未在所核材料中取得。",
+  "source_digest": "7d24cce6a0a440958ca44a17f16e3f148b01b1b25c37d87887909a1f294304ae",
+  "target_id": "proposition"
+}
